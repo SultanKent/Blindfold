@@ -9,6 +9,16 @@ textarea:focus{outline:2px solid var(--lilac)}
 #rows p{margin:10px;font:15px/1.5 Consolas,monospace;color:var(--lilac)}
 #plan{margin:18px 0}
 #save{border:1px solid #667674}
+.inline{display:inline;font:inherit;color:var(--lime)}
+#routes .tabs{justify-content:center}
+#routes svg{display:block;width:100%;max-width:860px;margin:20px auto}
+#routes rect{fill:#1c252a;stroke:#6e7981}
+#routes path{transition:opacity .3s}
+#routes[data-phase="0"] #shortX,#routes:not([data-phase="2"]) #longX{display:none}
+#routes:not([data-phase="0"]) #shortLine,#routes[data-phase="2"] #longLine{stroke-dasharray:6 6;opacity:.28}
+#explain{margin:15px 0 22px;min-height:56px;color:#e9eef1}
+#balance{margin-top:20px}
+#stressScore{color:var(--lime)}
 .certificate{padding:clamp(16px,4vw,44px);background:radial-gradient(ellipse at 90% 15%,#2d3926,transparent 65%),#141a1a}
 .gain{display:flex;align-items:center;gap:24px;margin:25px 0 32px;line-height:1.16;font-size:clamp(18px,3vw,35px)}
 .gain strong{font-size:clamp(63px,10vw,134px);color:var(--lime)}

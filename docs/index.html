@@ -6,6 +6,7 @@
 <meta property="og:image" content="https://sultankent.github.io/Blindfold/cover.png">
 <link rel="icon" href="eye.svg"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="desk.css">
 <script defer src="example.js"></script><script defer src="report.js"></script><script defer src="workbench.js"></script><script defer src="app.js"></script><script defer src="challenge.js"></script>
+<script defer src="diagnostics.js"></script><script defer src="detour.js"></script>
 </head><body>
 <header><a class="brand" href="#"><img width="43" height="32" src="eye.svg" alt="">BLINDFOLD</a><nav><a href="#bench">Results</a><a href="#repair">Repair</a><a class="code" href="#try">Try yours ↓</a></nav></header>
 <main>
@@ -52,6 +53,26 @@
 <p id="certNote"></p></div>
 <details><summary>How can we know the minimum?</summary><p>Imagine a row that appears in only one remaining shortcut. We can always choose its partner instead, covering at least as many shortcuts for the same cost. We apply this rule and a related rule for two partners. That leaves 56 independent groups for an integer solver.</p>
 <p>For each group, the solver reports a lower bound and a working plan. The totals match after reversing the reductions. A fresh Relate graph checks that the plan works. This minimum applies only to the two-link rule with fixed test pairs and training-row removals. It says nothing about other kinds of overlap or downstream model performance.</p></details></section>
+<section class="block" id="detour"><div class="kicker">STRESS TEST &nbsp; / &nbsp; VALIDATION PAIR 21</div>
+<h2>The answer takes a detour.</h2>
+<p>Zero short paths sounds reassuring. But watch the purple route when you choose <strong class="inline">Short cut</strong>. This real pair can still be guessed. Switch to <strong class="inline">Extended</strong> to see the cost of blocking longer routes.</p>
+<div class="panel duel" id="routes">
+<div class="tabs"><button>Original</button><button>Short cut</button><button>Extended</button></div>
+<svg viewBox="0 0 720 226" role="img" aria-label="Question 39724 links to question 179 via one or two middle questions">
+<g fill="none" stroke-width="3"><path stroke="#c2fa72" d="M75 113 L360 40"/><path id="shortLine" stroke="#c2fa72" d="M360 40L645 113"/>
+<path stroke="#b7a4ff" d="M75 113L265 186H455"/><path id="longLine" stroke="#b7a4ff" d="M455 186L645 113"/></g>
+<g text-anchor="middle" font-family="Consolas,monospace" font-size="21" fill="#f4f9ee">
+<rect x="15" y="87" width="120" height="52" rx="12"/><text x="75" y="120">Q39724</text>
+<rect x="585" y="87" width="120" height="52" rx="12"/><text x="645" y="120">Q179</text>
+<rect x="300" y="14" width="120" height="52" rx="12"/><text x="360" y="47">Q87496</text>
+<rect x="205" y="160" width="120" height="52" rx="12"/><text x="265" y="193">Q20531</text>
+<rect x="395" y="160" width="120" height="52" rx="12"/><text x="455" y="193">Q8973</text>
+<text fill="#ffa382" id="shortX" x="503" y="88" font-size="40">×</text>
+<text fill="#ffa382" id="longX" x="550" y="162" font-size="40">×</text></g></svg>
+<p id="explain" role="status"></p>
+<div class="metrics duelStats"><div><small>Exposed pairs</small><b id="exposed"></b></div><div><small>Rows kept</small><b id="retained"></b></div><div><small>Blind accuracy</small><b id="stressScore"></b></div></div>
+<p id="balance"></p>
+<details><summary>Why does a lower score help?</summary><p>We trained a separate classifier using graph features alone. Its accuracy falls from 85.03% to 68.28% as we block shortcuts. That is 6,769 fewer correct guesses across the same 40,430 pairs. Always guessing “different” still scores 63.18%.</p><p>The numbers replay a fixed model on different graphs. They do not measure a retrained model or downstream language quality. Exposure counts pairs with a positive chain or a single negative bridge, including conflicts. The extended plan is order-dependent and has no minimum guarantee. This panel shows two selected paths from QQP, with edges 115178 and 275855 removed in successive stages.</p></details></div></section>
 <section class="block" id="try"><div class="kicker">04 &nbsp; / &nbsp; LIVE IN YOUR BROWSER</div><h2>Test your own pairs.</h2>
 <p>Try the sample or paste your own CSV below. Use 1 for the same meaning and 0 for different meanings. Test pairs have no answer column. Your text stays in this tab.</p>
 <div class="panel desk">

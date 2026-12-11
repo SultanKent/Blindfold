@@ -138,8 +138,32 @@ The small browser workbench runs a bounded branch-and-bound search with a disjoi
 
 Run `python lab.py --export` to rebuild the tiny graphs and example export. Run `python blindfold.py --qqp --optimize --export-web` to rebuild the benchmark export. The two commands replace only the corresponding generated artifacts in addition to creating normal run outputs.
 
+## Stress test beyond two links
+
+**A perfect two-link repair still leaves 5,730 validation pairs connected by longer evidence.** [Replay QQP pair 21](https://sultankent.github.io/Blindfold/#detour). Training rows 110677 and 115178 provide a short path. After 115178 is set aside, rows 51853, 10636 and 275855 still link the endpoints. The extended plan also sets aside 275855 in this run.
+
+Run the following in a Python 3.12 environment. Replace the example folder with the one printed by the optimized QQP run. Use the same split and folder throughout.
+
+```sh
+python -m pip install -r requirements-stress.txt
+python chains.py runs/audit-EXAMPLE --qqp
+python stress.py runs/audit-EXAMPLE
+```
+
+| Plan | Training rows kept | Positive share | Exposed validation pairs | Fixed classifier accuracy |
+| --- | ---: | ---: | ---: | ---: |
+| Original | 363,846 | 36.93% | 9,041 | 85.03% |
+| Minimum two-link | 342,323 | 32.99% | 5,730 | 78.86% |
+| Extended | 330,979 | 30.72% | 0 | 68.28% |
+
+Exposure here includes conflicting evidence. We group questions linked by positive training edges. A pair is exposed if both endpoints are in one group or their groups have a negative edge between them. This captures any number of positive links and at most one negative bridge. Self-probes require separate review. Negative self-loops are ignored.
+
+Starting from review.csv, [chains.py](chains.py) processes positive rows in order. It skips each merge that would place a validation pair together. Then it removes negative links spanning a validation pair's groups. It never reads held-out answers when deciding cuts. A separate depth-first traversal reconstructs the groups. Cypher checks both cases on fresh compressed Relate graphs in chain-check-* folders. Outputs are extended.csv and chains.json. The extended plan is order-dependent, with no claim of minimality. It can change if the preceding solver chooses a different optimum.
+
+[stress.py](stress.py) fits a separate gradient-boosted classifier on three disjoint blocks of training rows. Each block is featurized using the other training rows, excluding its own labels. Features include degrees, counts of shared neighbors and paths, and properties of connected groups. No raw text, numeric node IDs, row positions or validation labels are predictors. A single frozen model scores validation on each graph. Its score on the original graph is 216 correct answers higher than the basic two-link rule. It loses 6,769 correct answers under the extended intervention. This is a diagnostic on a changing input distribution, not a result for a retrained model. Class balance also shifts substantially. Other signals remain, and an accuracy drop alone does not prove that a benchmark improves. The CLI saves stress_predictions.csv and stress.json. Add `--export-web` to regenerate diagnostics.js.
+
 ## Credits and disclosure
 
 Created for [Relate by Neo4j Hackathon](https://relate.devpost.com/). Uses [Relate](https://github.com/relatedb/relate) embedded through relate-db, Cypher, DuckDB, Python and vanilla browser code. The benchmark is Quora Question Pairs distributed through [GLUE](https://gluebenchmark.com/tasks) by Wang et al. and hosted on Hugging Face. Follow the dataset provider's terms. No Quora question text is redistributed here.
 
-OpenAI Codex contributed substantially to ideation, implementation, testing, analysis, copy, visual design and demo production. The audit itself uses no AI model. The demo narration uses [Kokoro](https://huggingface.co/hexgrad/Kokoro-82M) with the am_michael voice, rendered with kokoro-onnx. Original visuals were produced with Python, Pillow and FFmpeg.
+OpenAI Codex contributed substantially to ideation, implementation, testing, analysis, copy, visual design and demo production. The graph audit needs no model. The optional stress test trains a local scikit-learn classifier. The demo narration uses [Kokoro](https://huggingface.co/hexgrad/Kokoro-82M) with the am_michael voice, rendered with kokoro-onnx. Original visuals were produced with Python, Pillow and FFmpeg.
