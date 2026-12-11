@@ -1,0 +1,43 @@
+.desk{padding:28px}.inputs{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+textarea{display:block;width:100%;resize:vertical;background:#0d1215;border:1px solid #414d52;color:#e0e9ec;padding:16px;border-radius:10px;font:15px/1.55 Consolas,monospace;margin:12px 0 20px}
+textarea:focus{outline:2px solid var(--lilac)}
+.actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+#status{color:var(--lime)}
+#numbers{margin:28px 0 18px}
+#findings{overflow-wrap:anywhere}
+#rows details{border-bottom:none;padding:12px 0}
+#rows p{margin:10px;font:15px/1.5 Consolas,monospace;color:var(--lilac)}
+#plan{margin:18px 0}
+#save{border:1px solid #667674}
+.certificate{padding:clamp(16px,4vw,44px);background:radial-gradient(ellipse at 90% 15%,#2d3926,transparent 65%),#141a1a}
+.gain{display:flex;align-items:center;gap:24px;margin:25px 0 32px;line-height:1.16;font-size:clamp(18px,3vw,35px)}
+.gain strong{font-size:clamp(63px,10vw,134px);color:var(--lime)}
+.gain span{max-width:350px}
+.certificate .metrics{border-block:1px solid #38403a;padding:22px 0}
+.certificate .metrics b{font-size:clamp(21px,4vw,50px)}
+#certState,#verified{color:var(--lime)}
+#certNote{margin:23px 0 0}
+#changes{max-height:260px;overflow:auto;margin-bottom:18px}
+#changes p{margin:6px 0;font:15px/1.5 Consolas,monospace;overflow-wrap:anywhere}
+@media(max-width:530px){.certificate .metrics small{display:block;min-height:39px;font-size:12px}.gain{gap:15px}}
+.hero .pop{font:inherit;font-weight:700;color:var(--lime);display:inline;letter-spacing:0}
+.play{color:#d4caff;white-space:nowrap}
+.duel{padding:22px 34px;background:radial-gradient(ellipse at 50% 12%,#282338 0,transparent 60%),#12181b}
+.duel .actions:first-child{justify-content:space-between}
+#chain{display:flex;align-items:center;margin:40px auto 48px;max-width:900px}
+#chain button{font:700 28px Arial;position:relative;flex:0 0 clamp(50px,9vw,98px);padding:0;aspect-ratio:1;border-radius:50%;border:2px solid var(--lilac);background:#292339;transition:background .2s,transform .2s}
+#chain button:hover{transform:translateY(-3px);background:#423c5c}
+#chain button small{display:block;font:12px Consolas,monospace;color:#c4bbd8}
+#chain button[aria-pressed=true]{background:#101518;color:#89979c;border-style:dashed;border-color:#758386}
+#chain button[aria-pressed=true]::after{content:'';position:absolute;top:49%;left:4%;width:92%;height:2px;transform:rotate(-40deg);background:#ffb288}
+#chain div{height:3px;flex:1;background:var(--lilac);box-shadow:0 0 18px #b7a4ff88}
+#chain .gone{background:none;border-top:2px dashed #525c65;box-shadow:none}
+.duelStats{border-block:1px solid var(--rule);padding:19px 0}
+.duelStats b{font-size:clamp(26px,4vw,46px)}
+#leftD{color:var(--lime)}
+#feedback{margin:24px 0 20px;min-height:52px;color:#e2e6e7}
+.duel details{margin-top:25px;border-bottom:none;padding-bottom:0}
+#duelGreedy{border:1px solid #56636a;padding:13px 20px}
+@media(max-width:600px){.duel{padding:15px}#chain button{font-size:18px;flex-basis:clamp(38px,13vw,69px)}#chain button small{font-size:9px}.duelStats small{font-size:12px}.duel .actions{gap:6px}.duel .actions button{font-size:12px;padding:10px}.duelStats b{font-size:22px}.play{white-space:normal}}
+@media(max-width:760px){.inputs{grid-template-columns:1fr;gap:0}.desk{padding:15px}textarea{font-size:13px;padding:10px}}
+@media(max-width:400px){nav a:nth-child(2){display:none}}

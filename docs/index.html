@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BLINDFOLD — A test for the test</title>
+<meta name="description" content="A graph audit of the Quora duplicate question benchmark. Hide the words, trace an answer, break the shortcut.">
+<meta property="og:image" content="https://sultankent.github.io/Blindfold/cover.png">
+<link rel="icon" href="eye.svg"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="desk.css">
+<script defer src="example.js"></script><script defer src="report.js"></script><script defer src="workbench.js"></script><script defer src="app.js"></script><script defer src="challenge.js"></script>
+</head><body>
+<header><a class="brand" href="#"><img width="43" height="32" src="eye.svg" alt="">BLINDFOLD</a><nav><a href="#bench">Results</a><a href="#repair">Repair</a><a class="code" href="#try">Try yours ↓</a></nav></header>
+<main>
+<section class="hero"><div class="kicker">GRAPH EXPERIMENT &nbsp; / &nbsp; RELATE BY NEO4J</div>
+<h1>Can you pass a language test<br> <em>without reading a word?</em></h1>
+<p>Two questions. Do they mean the same thing? With the words hidden, a graph and a default guess got <a href="#bench"><b class="pop">84.49%</b></a> right on Quora. <a class="play" href="#challenge">Can you break the shortcut? ↓</a></p></section>
+<section class="panel" aria-label="Interactive example">
+<div class="tools"><div class="tabs" id="cases"><button aria-pressed="true">01 &nbsp; Match</button><button aria-pressed="false">02 &nbsp; Mismatch</button><button aria-pressed="false">03 &nbsp; Conflict</button></div>
+<button id="mask">Reveal words</button></div>
+<div class="lab"><div class="map" id="map"></div>
+<aside><div class="mono"><i></i> GRAPH VERDICT</div><div aria-live="polite"><h2 id="result"></h2><p id="why"></p></div>
+<button id="cut" class="primary">Cut a link</button><small id="hint">Try removing a training example.</small></aside></div>
+<div class="caption"><span id="mode">Relate export · illustrative pairs</span><a href="https://github.com/SultanKent/Blindfold/blob/main/paths.cypher">Inspect Cypher ↗</a></div></section>
+<section id="bench" class="block"><div class="kicker">01 &nbsp; / &nbsp; THE REAL DATA</div><h2>How much can the graph predict?</h2>
+<p>We assigned an ID to each exact question text. Relate searched for two training examples that linked each validation pair through a third question. The graph never received the validation answers.</p>
+<div class="score"><div><strong id="acc"></strong><h3>Graph + fallback</h3><p>34,160 correct across all 40,430 pairs.</p></div><div><strong>63.18%</strong><h3>Always say “different”</h3><p>25,545 correct on the same split.</p></div><div><strong>21.74%</strong><h3>Coverage</h3><p>8,789 pairs had a clear graph vote. For every other pair we guessed “different”.</p></div></div>
+<details><summary>Why the headline needs a footnote</summary><p>Of 8,849 pairs with a usable path, 60 had contradictory votes. On the 8,789 with a clear vote, the graph got 8,773 right. Simply guessing “same” on that subset gets 8,631 right. The very presence of a path is a strong hint.</p><p>We measured one shortcut in GLUE QQP validation. This cannot tell us whether a specific language model used it. The input still exposes exact question identity. Two “different” links alone imply nothing.</p></details></section>
+<section id="challenge" class="block"><div class="kicker">HANDS ON &nbsp; / &nbsp; ONE REAL QUORA CASE</div>
+<h2>Can you beat the algorithm?</h2>
+<p>Five training rows give away four answers. Each line below is one shortcut between two rows. Click a row to set it aside. Can you break every line while keeping three rows?</p>
+<div class="panel duel">
+<div class="actions"><div class="mono" id="duelMode">QQP · SHARED QUESTION 8009</div><button id="duelReset">Reset ↺</button></div>
+<div id="chain" aria-label="Five rows from QQP"></div>
+<div class="metrics duelStats"><div><small>Rows kept</small><b id="keptD">5 / 5</b></div><div><small>Paths left</small><b id="leftD">4 / 4</b></div><div><small>Best possible</small><b>3 kept</b></div></div>
+<p id="feedback" role="status"></p>
+<div class="actions"><button id="duelGreedy">Try greedy</button><button class="primary" id="duelSolve">Find the best cut →</button></div>
+<details><summary>Check the evidence</summary><p>All five training rows have one question in common. Each adjacent pair supplies both legs of a shortcut. Validation rows, from left to right, are 39,324, 34,996, 32,510 and 35,830. Run the full audit and look up those IDs in witnesses.csv. These are numeric references, with no question text.</p><p>The first and last lines share no row. You must break at least two links by setting aside at least two rows. The solver checks all 32 subsets, then asks Relate to verify the result.</p></details></div>
+</section>
+<section id="repair" class="block"><div class="kicker">02 &nbsp; / &nbsp; THE INTERVENTION</div><h2>Break the shortcut.</h2><p>Each path needs two training rows. Set aside the row shared by the most remaining row pairs, then repeat. Compare that with removing the same number of rows at random.</p>
+<div class="panel plot"><div class="metrics"><div><div class="mono">ROWS SET ASIDE</div><b id="removed"></b></div><div><div class="mono">TARGETED · PATHS LEFT</div><b id="target"></b></div><div><div class="mono">RANDOM · PATHS LEFT</div><b id="random"></b></div></div>
+<svg id="chart" role="img" aria-label="Paths remaining versus number of training rows removed" viewBox="0 0 900 215" preserveAspectRatio="none"></svg>
+<input type="range" id="budget" value="0" min="0" max="100" aria-label="Training rows set aside">
+<div class="line"><small id="kept"></small><button class="primary" id="finish">Run repair →</button></div></div>
+<p id="note">Drag the slider to compare both strategies.</p>
+<p>What if we pick randomly from just the 45,273 rows involved in a shortcut? At the same budget, 13,045 paths still survive.</p>
+<details><summary>How was this verified?</summary><p>The final count comes from running the same Cypher query on a rebuilt Relate graph. The chart replays the exported survival curves. Random removal samples all training rows once with seed 42. The greedy method uses validation endpoints, never their labels. It does not guarantee the smallest possible cut or rule out other shortcuts.</p></details></section>
+<section class="block" id="optimum">
+<div class="kicker">03 &nbsp; / &nbsp; FROM FIVE ROWS TO 363,846</div>
+<h2>How much data can we save?</h2>
+<p>The first plan removes 22,203 rows. We turned each shortcut into a choice between two rows. Find the smallest set that hits every shortcut, then rebuild the database and run the same query again.</p>
+<div class="panel certificate"><div class="mono" id="certState">CHECKING RESULT</div>
+<div class="gain"><strong id="gain"></strong><span>extra training examples kept</span></div>
+<div class="metrics"><div><small>Required at least</small><b id="bound"></b></div><div><small>Set aside</small><b id="actual"></b></div><div><small>Paths left</small><b id="verified"></b></div></div>
+<p id="certNote"></p></div>
+<details><summary>How can we know the minimum?</summary><p>Imagine a row that appears in only one remaining shortcut. We can always choose its partner instead, covering at least as many shortcuts for the same cost. We apply this rule and a related rule for two partners. That leaves 56 independent groups for an integer solver.</p>
+<p>For each group, the solver reports a lower bound and a working plan. The totals match after reversing the reductions. A fresh Relate graph checks that the plan works. This minimum applies only to the two-link rule with fixed test pairs and training-row removals. It says nothing about other kinds of overlap or downstream model performance.</p></details></section>
+<section class="block" id="try"><div class="kicker">04 &nbsp; / &nbsp; LIVE IN YOUR BROWSER</div><h2>Test your own pairs.</h2>
+<p>Try the sample or paste your own CSV below. Use 1 for the same meaning and 0 for different meanings. Test pairs have no answer column. Your text stays in this tab.</p>
+<div class="panel desk">
+<div class="inputs"><label>Training examples <small> · up to 150 rows</small>
+<textarea id="training" spellcheck="false" rows="7">a,b,label
+bike rental,rent a bike,1
+rent a bike,hire a bicycle,1
+rent a bike,bike repair,0
+bike repair,fix a bike,1
+bus stop,bus station,1</textarea></label>
+<label>Test pairs <small> · up to 40 rows</small>
+<textarea id="probes" spellcheck="false" rows="7">a,b
+bike rental,hire a bicycle
+bike rental,bike repair
+hire a bicycle,bike repair
+bus stop,fix a bike</textarea></label></div>
+<div class="actions"><button class="primary" id="run">Run audit →</button><button id="sample">Reset sample</button><small id="status" role="status">Relate · in-memory database</small></div>
+<div id="findings" hidden><h3 id="numbers"></h3><div id="rows"></div><p id="plan"></p><div id="changes"></div><div class="actions"><button id="save">Download report ↓</button><button id="clean" class="primary">Save filtered CSV ↓</button></div></div></div></section>
+<section class="block end"><div class="kicker">05 &nbsp; / &nbsp; REPRODUCE IT</div><h2>Run the full audit.</h2><p>Start with the small example, repeat the full benchmark, or audit two CSV files of your own. Get a list of rows to review, a reason for each prediction, and portable Relate databases.</p>
+<pre>python -m pip install -r requirements-optimize.txt
+python blindfold.py
+python blindfold.py --qqp --optimize
+python blindfold.py --csv train.csv validation.csv --optimize</pre>
+<div class="links"><a class="primary" href="https://github.com/SultanKent/Blindfold#quick-start">Get the code ↗</a><a href="https://huggingface.co/datasets/nyu-mll/glue/viewer/qqp/validation">GLUE / QQP ↗</a></div></section>
+</main><footer>BLINDFOLD &nbsp; / &nbsp; 2026 <a href="#">Back to top ↑</a></footer>
+</body></html>

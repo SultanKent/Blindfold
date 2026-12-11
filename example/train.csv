@@ -1,0 +1,9 @@
+a,b,label
+Where can I rent a bike nearby?,Is there a bicycle rental nearby?,1
+Is there a bicycle rental nearby?,Where can I rent a bicycle?,1
+Which stop is nearest?,Where is the closest bus stop?,1
+Where is the closest bus stop?,How much is a bus ticket?,0
+How long is the ferry ride?,How long is the crossing?,1
+How long is the crossing?,When does the ferry leave?,0
+How long is the ferry ride?,How long does this boat take?,1
+How long does this boat take?,When does the ferry leave?,1

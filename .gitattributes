@@ -1,0 +1,8 @@
+*.rl binary
+*.wasm binary
+*.png binary
+*.js text eol=lf
+*.mjs text eol=lf
+*.py text eol=lf
+*.csv text eol=lf
+*.cypher text eol=lf
