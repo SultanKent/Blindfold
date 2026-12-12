@@ -4,9 +4,21 @@
 
 [Try the interactive experiment](https://sultankent.github.io/Blindfold/) · [Read the graph query](paths.cypher) · [Open the tiny dataset](example)
 
+## Use case
+
 When the same questions appear in different pairs across splits, a benchmark may reward following connections. BLINDFOLD gives dataset maintainers a way to find a specific shortcut, inspect the training rows behind it, and test a proposed repair before changing anything.
 
 **On 363,846 training rows we found 49,560 two-link shortcuts. The smallest removal plan for this rule sets aside 21,523 rows, keeping 680 more examples than the greedy approach.** A fresh Relate graph verified zero surviving paths.
+
+## How it uses Relate
+
+- **Mode** — The Python audit saves each graph as a single file. The interactive browser demo uses Relate in memory.
+- **Why this mode** — You can copy the two files to another computer and rerun the same Cypher query on both graphs without a server. In the browser, edits are temporary and your data stays in the tab.
+- **What the graph models** — Each question is a node. Training edges carry labels, while test edges identify the pairs to check. Relate finds pairs whose endpoints share a training neighbor.
+
+## Where the data lives
+
+Open [example/before.rl](example/before.rl) and [example/after.rl](example/after.rl) with the [Python check below](#inspect-the-saved-graphs). The same query returns four paths before the repair and zero after it.
 
 ## Quick start
 
@@ -34,6 +46,8 @@ Open **Try yours** and press **Run audit**. This builds a graph, finds three pat
 For a browser-only setup run `python -m http.server 8765 --bind 127.0.0.1 --directory docs` and open [localhost](http://127.0.0.1:8765/). With Node 20+ run `node test-browser.mjs` to check every one of the 256 edge subsets of the small example against the exported Python results, including repair verification.
 
 The browser runtime files under [docs/vendor/relate](docs/vendor/relate) are an unmodified subset of [@relate/relate-wasm 1.6.0](https://www.npmjs.com/package/@relate/relate-wasm/v/1.6.0), distributed under [Apache 2.0](docs/vendor/relate/LICENSE).
+
+### Inspect the saved graphs
 
 The example has 8 training rows, 4 validation pairs, 4 paths, 1 conflict, 2 unambiguous predictions and 0 paths after repair. Inspect the included databases directly with Python from the project directory.
 
